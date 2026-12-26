@@ -1,26 +1,17 @@
-import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 // El teclado 3D (y sus íconos) se carga aparte para no frenar el inicio;
 // se precarga apenas el navegador queda libre, así ya está listo al llegar a la sección.
 const loadKeyboard = () => import("./SkillsKeyboard");
 const SkillsKeyboard = lazy(loadKeyboard);
-import { Linkedin, Award, Terminal, ChevronRight, ChevronDown, Mail, Database, FileSpreadsheet, Wrench, ArrowUpRight } from "lucide-react";
+import { Linkedin, Award, Terminal, ChevronRight, ChevronDown, Mail, ArrowUpRight } from "lucide-react";
 import type { Navigate } from "../App";
 import TerminalWindow from "./Terminal";
 import DeviceMockup from "./DeviceMockup";
-import { PythonIcon, ClaudeIcon, PowerBIIcon, WhatsAppIcon, InstagramIcon } from "./icons";
+import IdBadge from "./IdBadge";
+import { WhatsAppIcon, InstagramIcon } from "./icons";
 
 const WHATSAPP_URL = "https://wa.me/51971114393";
-
-// Tags flotando en la órbita alrededor del avatar: perfil completo (datos, soporte, ofimática, IA)
-const FLOATING_TAGS: { name: string; icon: ReactNode }[] = [
-  { name: "Python", icon: <PythonIcon /> },
-  { name: "SQL", icon: <Database size={20} className="text-[#366994]" /> },
-  { name: "Excel", icon: <FileSpreadsheet size={20} className="text-[#21a366]" /> },
-  { name: "Power BI", icon: <PowerBIIcon /> },
-  { name: "Soporte TI", icon: <Wrench size={20} className="text-brand-cyan" /> },
-  { name: "Claude", icon: <ClaudeIcon /> },
-];
 
 // Una sola lista alimenta el "Stack Técnico" y el carrusel
 const SKILLS = [
@@ -225,50 +216,9 @@ export default function PortfolioView({ onNavigate }: PortfolioViewProps) {
             </div>
           </div>
 
-          <div className="col-span-1 md:col-span-5 relative flex justify-center items-center hero-figure">
-            {/* Subtle neon glow circle behind the character avatar */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-orange/15 to-brand-cyan/5 rounded-full blur-[80px] z-0" />
-
-            {/* Orbital Ring System: rotación en CSS (compositor), sin JS por frame */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hero-orbit z-0 pointer-events-none select-none text-white">
-              <div className="absolute inset-0 rounded-full border border-white/10 border-dashed opacity-60 shadow-[0_0_30px_rgba(255,255,255,0.02)_inset]" />
-
-              <div className="absolute inset-0 animate-orbit">
-                {FLOATING_TAGS.map((tag, i) => {
-                  const angle = (i / FLOATING_TAGS.length) * 360;
-                  return (
-                    <div
-                      key={tag.name}
-                      className="absolute inset-0 flex items-center"
-                      style={{ transform: `rotate(${angle}deg)` }}
-                    >
-                      <div className="absolute right-0 translate-x-1/2 flex items-center justify-center">
-                        <div className="animate-orbit-reverse">
-                          <div
-                            className="border border-brand-orange/40 px-3 md:px-4 py-1.5 md:py-2 rounded-full flex items-center gap-2 md:gap-2.5 text-white font-display text-[10px] md:text-sm font-semibold shadow-[0_0_15px_rgba(255,90,18,0.2)] whitespace-nowrap bg-brand-panel/85"
-                            style={{ transform: `rotate(-${angle}deg)` }}
-                          >
-                            {tag.icon}
-                            <span>{tag.name}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Avatar (elemento LCP: prioridad alta y visible desde el primer frame) */}
-            <img
-              alt="Avatar de Vicente Celis Arias"
-              src="/avatar.webp"
-              width={285}
-              height={512}
-              fetchPriority="high"
-              decoding="async"
-              className="object-contain w-auto h-[90%] md:h-full z-10 relative drop-shadow-[0_0_35px_rgba(255,90,18,0.35)] hover:scale-103 transition-transform duration-500"
-            />
+          <div className="col-span-1 md:col-span-5 relative hero-figure">
+            <div aria-hidden="true" className="absolute inset-x-0 top-1/4 h-1/2 bg-gradient-to-tr from-brand-orange/15 to-brand-cyan/5 rounded-full blur-[80px]" />
+            <IdBadge />
           </div>
 
           <a

@@ -35,7 +35,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
 
     <!-- Imagen principal (LCP): se descarga en paralelo con el JS -->
-    <link rel="preload" as="image" href="/avatar.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/foto-carnet.webp" type="image/webp" fetchpriority="high" />
 
     <title>Vicente Celis Arias · Matemático e Informático</title>
   </head>
@@ -202,6 +202,7 @@
     clearInterval(wander);
     timers.forEach(clearTimeout);
     hidden.forEach(show);
+    window.dispatchEvent(new Event("carnet:caer"));
     setTimeout(function () { hidden.forEach(function (e) { e.classList.remove("cv-reveal", "cv-b-wipe", "cv-b-down", "cv-b-rise"); }); }, 600);
     var i = 0;
     for (var k in cursors) { move(k, i % 2 ? W + 60 : -60, H * (0.2 + i * 0.2), 600); i++; }
@@ -224,6 +225,7 @@
     if (!e) return;
     e.classList.add("cv-b-" + mode);
     show(e);
+    if (mode === "drop") window.dispatchEvent(new Event("carnet:caer")); // el carnet cae por su cuenta
   }
   function select(k, el, t0, label, pad, reveal, mode) {
     if (!el) return;
@@ -269,9 +271,9 @@
     var h1 = header && header.querySelector("h1");
     if (!h1) return false;
     var cta = header.querySelector('a[href="#contacto"]');
-    var avatar = header.querySelector("img");
+    var figure = header.querySelector(".hero-figure");
     els = { h1: h1, label: h1.previousElementSibling, subtitle: h1.nextElementSibling, para: header.querySelector("p"),
-            buttons: cta && cta.parentElement, avatar: avatar, column: avatar && avatar.parentElement };
+            buttons: cta && cta.parentElement, column: figure };
     hidden = [els.label, els.h1, els.subtitle, els.para, els.buttons, els.column, header.querySelector(".hero-cue")].filter(Boolean);
     hidden.forEach(function (e) { e.classList.add("cv-hide"); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { hidden.forEach(function (e) { e.classList.add("cv-reveal"); }); }); });
@@ -283,8 +285,8 @@
     if (!prep()) return false;
     started = true;
     clearInterval(wander);
-    var h1 = els.h1, avatar = els.avatar, column = els.column, subtitle = els.subtitle, para = els.para, buttons = els.buttons;
-    select("diseno", avatar, 40, "Imagen", 4, [column], "rise");
+    var h1 = els.h1, column = els.column, subtitle = els.subtitle, para = els.para, buttons = els.buttons;
+    select("diseno", column, 40, "Carnet", -30, [column], "drop");
     select("datos", h1.previousElementSibling, 150, "Estado", 6, null, "wipe");
     select("vicente", h1, 320, "Título", 10, null, "wipe");
     select("codigo", subtitle, 1000, "Subtítulo", 8, null, "wipe");

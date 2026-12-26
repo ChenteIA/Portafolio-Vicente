@@ -28,10 +28,6 @@ html {
   100% { transform: translateX(-50%); }
 }
 
-@keyframes orbit {
-  to { transform: rotate(360deg); }
-}
-
 .animate-marquee {
   animation: marquee 25s linear infinite;
 }
@@ -43,14 +39,6 @@ html {
 
 .animate-fade-in {
   animation: fade-in 0.3s ease-out;
-}
-
-.animate-orbit {
-  animation: orbit 45s linear infinite;
-}
-
-.animate-orbit-reverse {
-  animation: orbit 45s linear infinite reverse;
 }
 
 /* Una sola regla cubre todas las animaciones y transiciones CSS (incluidas las de Tailwind).
@@ -81,14 +69,9 @@ html {
 .hero-subtitle { font-size: 1.25rem; line-height: 1.4; }
 .hero-text { font-size: 1.125rem; line-height: 1.625; margin-top: 0.75rem; }
 .hero-actions { margin-top: 1rem; }
-.hero-figure { height: 400px; }
-.hero-orbit { width: 230px; height: 230px; }
-@media (min-width: 640px) {
-  .hero-orbit { width: 280px; height: 280px; }
-}
+.hero-figure { height: 540px; --card-h: 440px; --strap: 84px; }
 @media (min-width: 768px) {
   .hero {
-    --hero-fig: clamp(240px, min(60svh, 31vw), 520px);
     padding-top: calc(69px + 1rem);
     padding-bottom: 3.25rem;
   }
@@ -97,8 +80,139 @@ html {
   .hero-subtitle { font-size: clamp(1.1rem, min(2vw, 3.2svh), 2rem); }
   .hero-text { font-size: clamp(1rem, min(1.6vw, 2.6svh), 1.375rem); line-height: 1.6; margin-top: 0; max-width: 38rem; }
   .hero-actions { margin-top: clamp(0.25rem, 1.5svh, 1.25rem); }
-  .hero-figure { height: var(--hero-fig); }
-  .hero-orbit { width: calc(var(--hero-fig) * 0.9); height: calc(var(--hero-fig) * 0.9); }
+  /* La columna del carnet va de borde a borde del inicio, para que la cinta salga de detrás de la barra */
+  .hero-figure {
+    --card-h: clamp(330px, min(62svh, 46vw), 580px);
+    --strap: calc(69px + (100svh - 69px - var(--card-h)) * 0.46);
+    align-self: stretch;
+    height: auto;
+    margin-top: calc(-69px - 1rem);
+    margin-bottom: -3.25rem;
+  }
+}
+
+/* ===== Carnet colgante ===== */
+.badge-stage {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 -100vw -100vh -100vw); /* oculta el carnet mientras está por encima del borde */
+}
+.badge-length { position: absolute; top: 0; width: 0; height: var(--strap); }
+.badge-strap, .badge-strap-edge { fill: none; stroke-linejoin: round; }
+.badge-strap { stroke: var(--color-brand-orange); stroke-width: 22; }
+.badge-strap-edge { stroke: #b83a05; stroke-width: 25; }
+.badge-strap-text { fill: #0d1a45; font: 700 11px var(--font-mono); letter-spacing: 0.04em; white-space: pre; }
+.badge-card {
+  --ry: -11;
+  --rx: 3;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--card-h);
+  width: calc(var(--card-h) / 1.45);
+  --r: calc(var(--card-h) * 0.045);
+  transform-origin: 50% 0;
+  will-change: transform;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.badge-card:active { cursor: grabbing; }
+.badge-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg));
+}
+.badge-shadow {
+  position: absolute;
+  inset: 6% 4% -4%;
+  border-radius: 12%;
+  background: rgba(2, 6, 24, 0.75);
+  filter: blur(30px);
+  transform: translate(calc(var(--ry) * -1.4px), 14px);
+}
+.badge-layer { position: absolute; inset: 0; border-radius: var(--r); background: #a9a59d; }
+.badge-layer:nth-child(odd) { background: #938f88; }
+.badge-front {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  padding: calc(var(--card-h) * 0.066) calc(var(--card-h) * 0.022) calc(var(--card-h) * 0.022);
+  background: linear-gradient(155deg, #ffffff, #eee9e1 45%, #cfc8bd);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.95), inset -2px -2px 3px rgba(60, 50, 40, 0.28);
+}
+.badge-slot {
+  position: absolute;
+  top: calc(var(--card-h) * 0.024);
+  left: 50%;
+  width: 56px;
+  height: calc(var(--card-h) * 0.02);
+  transform: translateX(-50%);
+  border-radius: 9px;
+  background: #0d1a45;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.7), 0 1px 0 #fff;
+}
+/* Ventana hundida: el fondo y la foto se mueven en sentidos opuestos (profundidad) */
+.badge-window {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--r) * 0.72);
+  background:
+    radial-gradient(75% 45% at calc(50% + var(--ry) * 0.8%) 40%, rgba(255, 122, 61, 0.95), rgba(255, 90, 18, 0.35) 55%, transparent 100%),
+    linear-gradient(170deg, #2f4fae, #17296a 60%, #0d1a45);
+}
+.badge-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 5px 14px rgba(3, 8, 32, 0.6), inset 0 0 0 1px rgba(3, 8, 32, 0.35);
+}
+.badge-mark {
+  position: absolute;
+  top: 4.5%;
+  left: 6.5%;
+  font: 700 calc(var(--card-h) * 0.062)/1 var(--font-mono);
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  transform: translateX(calc(var(--ry) * -0.2px));
+}
+.badge-mark i { font-style: normal; color: var(--color-brand-orange); }
+.badge-photo {
+  position: absolute;
+  bottom: -3%;
+  left: 50%;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  transform: translate(calc(-50% + var(--ry) * 0.6px), calc(var(--rx) * -0.5px));
+  filter: drop-shadow(calc(var(--ry) * -0.7px) 8px 14px rgba(3, 8, 32, 0.6));
+  pointer-events: none;
+}
+/* Brillo del plástico: se desliza al inclinarse */
+.badge-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.3) 46%, rgba(255, 255, 255, 0.07) 54%, transparent 60%, rgba(255, 255, 255, 0.14) 66%, transparent 70%);
+  background-size: 260% 100%;
+  background-position: calc(50% + var(--ry) * 2.2%) 0;
+}
+.badge-clip {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 30px;
+  height: calc(12px + var(--card-h) * 0.036);
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: linear-gradient(90deg, #7c8292, #f4f6fa 40%, #a4aaba 65%, #6d7383);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 /* Custom background animations & grid effects */
