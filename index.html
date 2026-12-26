@@ -47,7 +47,7 @@
     <div id="root"></div>
     <script>
 /* Intro "diseño en vivo" estilo Canva. Corre apenas llega el HTML (sin esperar al JS de la app):
-   1) lienzo, barra "4 personas diseñando…" y cursores al instante;
+   1) lienzo, barra "3 personas diseñando…" y cursores al instante;
    2) cuando React pinta el inicio, cada cursor dibuja un recuadro y el contenido aparece dentro (~3,3 s).
    Se ve en cada visita, se salta con clic/toque o Esc, y se omite con movimiento reducido. */
 (function () {
@@ -59,7 +59,6 @@
     vicente: { name: "Vicente", color: "#ff5a12" },
     datos: { name: "Datos", color: "#86a8ff" },
     codigo: { name: "Código", color: "#eee9e1" },
-    diseno: { name: "Diseño", color: "#a78bfa" },
     claude: { name: "Claude Code", color: "#d97757", ai: true },
     codex: { name: "Codex", color: "#e8e8e8", ai: true }
   };
@@ -108,7 +107,7 @@
   bar.className = "cv-bar";
   var dots = '<div class="dots">';
   for (var k0 in USERS) dots += '<div class="dot" style="background:' + USERS[k0].color + '">' + USERS[k0].name[0] + "</div>";
-  bar.innerHTML = dots + '</div><div class="live"></div><span>4 personas y 2 agentes de IA diseñando…</span>';
+  bar.innerHTML = dots + '</div><div class="live"></div><span>3 personas y 2 agentes de IA diseñando…</span>';
   layer.appendChild(bar);
   document.body.appendChild(layer);
 
@@ -162,8 +161,8 @@
 
   var W = window.innerWidth, H = window.innerHeight;
   var cursors = {};
-  var starts = { vicente: [-40, H * 0.35], datos: [W + 40, H * 0.9], codigo: [W * 0.3, H + 40], diseno: [W + 40, H * 0.15], claude: [-40, H * 0.8], codex: [W * 0.8, H + 40] };
-  var idle = { vicente: [W * 0.18, H * 0.32], datos: [W * 0.62, H * 0.62], codigo: [W * 0.3, H * 0.7], diseno: [W * 0.7, H * 0.28], claude: [W * 0.12, H * 0.6], codex: [W * 0.8, H * 0.75] };
+  var starts = { vicente: [-40, H * 0.35], datos: [W + 40, H * 0.9], codigo: [W * 0.3, H + 40], claude: [-40, H * 0.8], codex: [W * 0.8, H + 40] };
+  var idle = { vicente: [W * 0.18, H * 0.32], datos: [W * 0.46, H * 0.5], codigo: [W * 0.3, H * 0.7], claude: [W * 0.12, H * 0.6], codex: [W * 0.42, H * 0.82] };
   for (var k in USERS) {
     var c = document.createElement("div");
     c.className = "cv-cur";
@@ -286,7 +285,7 @@
     started = true;
     clearInterval(wander);
     var h1 = els.h1, column = els.column, subtitle = els.subtitle, para = els.para, buttons = els.buttons;
-    select("diseno", column, 40, "Carnet", -30, [column], "drop");
+    at(500, function () { build(column, "drop"); }); // el carnet cae solo, sin cursor
     select("datos", h1.previousElementSibling, 150, "Estado", 6, null, "wipe");
     select("vicente", h1, 320, "Título", 10, null, "wipe");
     select("codigo", subtitle, 1000, "Subtítulo", 8, null, "wipe");
