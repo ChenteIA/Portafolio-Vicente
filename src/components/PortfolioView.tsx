@@ -39,6 +39,13 @@ const SKILLS = [
 
 const TIMELINE = [
   {
+    title: "Voluntario · DevFest Ica 2026",
+    date: "28 de noviembre de 2026 · GDG Ica",
+    dot: "bg-brand-cyan shadow-[0_0_10px_var(--color-brand-cyan)]",
+    dateClass: "text-brand-yellow",
+    text: "Voluntariado en el evento de tecnología organizado por GDG Ica. Participación de 12 horas acreditada con certificado.",
+  },
+  {
     title: "Fiscalizador de Local de Votación – Responsable · JNE",
     date: "Octubre 2026 · JEE Cañete",
     dot: "bg-brand-orange shadow-[0_0_10px_var(--color-brand-orange)]",
@@ -87,6 +94,28 @@ const CERTIFICATIONS = [
 
 const PROJECTS = [
   {
+    tag: "App Web y Android",
+    title: "Interlude · Tu repisa de libros",
+    accent: { bar: "from-brand-orange", title: "group-hover:text-brand-orange" },
+    problem: "Las apps de lectura suelen sentirse como una tabla por llenar, no como tu propia repisa.",
+    solution: "App donde armas tu repisa con los lomos de tus libros, registras tu avance y mantienes tu racha de lectura. Se entra con Google.",
+    result: "Publicada en la web y como app para Android, con widgets, grupos de lectura y perfiles públicos.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Firebase Auth", "Android"],
+    mockup: { laptop: "/mockups/interlude_laptop.webp", phone: "/mockups/interlude_cel.webp", alt: "Interlude vista en laptop y en celular: una repisa con libros" },
+    href: "https://interlude.chentesolutions.com",
+  },
+  {
+    tag: "Desarrollo Web",
+    title: "Webs para Negocios · Chente Solutions",
+    accent: { bar: "from-brand-yellow", title: "group-hover:text-brand-yellow" },
+    problem: "Pequeños negocios de Mala y Cañete sin presencia digital.",
+    solution: "Diseño, desarrollo y despliegue de sitios web rápidos y adaptados a celular.",
+    result: "Web de la empresa publicada en chentesolutions.com, con 8 webs de ejemplo para distintos rubros (barbería, dentista, hospedaje, pet shop y más).",
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    mockup: { laptop: "/mockups/chentesolutions_laptop.webp", phone: "/mockups/chentesolutions_cel.webp", alt: "La web de Chente Solutions vista en laptop y en celular" },
+    href: "https://chentesolutions.com",
+  },
+  {
     tag: "Machine Learning · Tesis",
     title: "Predicción de Deserción Universitaria",
     accent: { bar: "from-brand-orange", title: "group-hover:text-brand-orange" },
@@ -103,17 +132,6 @@ const PROJECTS = [
     solution: "Formulario propio que guarda cada venta en una hoja de cálculo con su forma de pago.",
     result: "Totales por efectivo, Yape y crédito listos al instante para cerrar caja.",
     stack: ["Google Forms", "Apps Script", "Sheets"],
-  },
-  {
-    tag: "Desarrollo Web",
-    title: "Webs para Negocios · Chente Solutions",
-    accent: { bar: "from-brand-yellow", title: "group-hover:text-brand-yellow" },
-    problem: "Pequeños negocios de Mala y Cañete sin presencia digital.",
-    solution: "Diseño, desarrollo y despliegue de sitios web rápidos y adaptados a celular.",
-    result: "Web de la empresa publicada en chentesolutions.com, con 8 webs de ejemplo para distintos rubros (barbería, dentista, hospedaje, pet shop y más).",
-    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
-    mockup: { laptop: "/mockups/chentesolutions_laptop.webp", phone: "/mockups/chentesolutions_cel.webp", alt: "La web de Chente Solutions vista en laptop y en celular" },
-    href: "https://chentesolutions.com",
   },
   {
     tag: "Automatización",
@@ -343,7 +361,7 @@ export default function PortfolioView({ onNavigate }: PortfolioViewProps) {
                 </div>
                 {"href" in project && project.href && (
                   <a href={project.href} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 font-mono text-xs font-bold text-brand-cyan hover:text-brand-orange transition-colors w-fit">
-                    Ver chentesolutions.com <ChevronRight className="w-3 h-3" aria-hidden="true" />
+                    Ver {project.href.replace("https://", "")} <ChevronRight className="w-3 h-3" aria-hidden="true" />
                   </a>
                 )}
               </article>
