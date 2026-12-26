@@ -4,21 +4,22 @@ import { lazy, Suspense, useEffect, type ReactNode } from "react";
 // se precarga apenas el navegador queda libre, así ya está listo al llegar a la sección.
 const loadKeyboard = () => import("./SkillsKeyboard");
 const SkillsKeyboard = lazy(loadKeyboard);
-import { Linkedin, Award, Terminal, ChevronRight, Mail, Database, FileSpreadsheet, Wrench, ArrowUpRight } from "lucide-react";
+import { Linkedin, Award, Terminal, ChevronRight, ChevronDown, Mail, Database, FileSpreadsheet, Wrench, ArrowUpRight } from "lucide-react";
 import type { Navigate } from "../App";
 import TerminalWindow from "./Terminal";
 import DeviceMockup from "./DeviceMockup";
+import IdBadge from "./IdBadge";
 import { PythonIcon, ClaudeIcon, PowerBIIcon, WhatsAppIcon, InstagramIcon } from "./icons";
 
 const WHATSAPP_URL = "https://wa.me/51971114393";
 
-// Tags flotando en la órbita alrededor del avatar: perfil completo (datos, soporte, ofimática, IA)
-const FLOATING_TAGS: { name: string; icon: ReactNode }[] = [
+// Herramientas principales, debajo de los botones del inicio
+const HERO_TAGS: { name: string; icon: ReactNode }[] = [
   { name: "Python", icon: <PythonIcon /> },
-  { name: "SQL", icon: <Database size={20} className="text-[#366994]" /> },
-  { name: "Excel", icon: <FileSpreadsheet size={20} className="text-[#21a366]" /> },
+  { name: "SQL", icon: <Database size={16} className="text-brand-cyan" /> },
+  { name: "Excel", icon: <FileSpreadsheet size={16} className="text-[#21a366]" /> },
   { name: "Power BI", icon: <PowerBIIcon /> },
-  { name: "Soporte TI", icon: <Wrench size={20} className="text-brand-cyan" /> },
+  { name: "Soporte TI", icon: <Wrench size={16} className="text-brand-cyan" /> },
   { name: "Claude", icon: <ClaudeIcon /> },
 ];
 
@@ -172,12 +173,10 @@ export default function PortfolioView({ onNavigate }: PortfolioViewProps) {
 
   return (
     <div className="w-full animate-fade-in relative z-10">
-      <div className="max-w-5xl mx-auto px-6 md:px-10 pt-28 pb-32">
+      {/* 1. HERO: ocupa siempre la pantalla completa; los tamaños (hero-*) dependen del alto y ancho visibles */}
+      <header className="hero relative max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-y-0 md:gap-x-12 items-center">
 
-        {/* 1. HERO SECTION */}
-        <header className="mb-24 grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-y-0 md:gap-x-12 items-center">
-
-          <div className="col-span-1 md:col-span-7 flex flex-col items-start gap-4">
+          <div className="col-span-1 md:col-span-7 flex flex-col items-start hero-stack">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#28c840]/30 bg-[#28c840]/[0.08] px-3 py-1 text-xs font-medium text-[#8ff0a4]">
               <span className="relative flex w-2 h-2" aria-hidden="true">
                 <span className="absolute inset-0 rounded-full bg-[#28c840] animate-ping opacity-60" />
@@ -185,20 +184,20 @@ export default function PortfolioView({ onNavigate }: PortfolioViewProps) {
               </span>
               Disponible para trabajar en Lima, Cañete e Ica
             </span>
-            <h1 className="font-display text-5xl md:text-7xl font-extrabold text-brand-text tracking-tight leading-tight md:leading-tight mb-2">
+            <h1 className="hero-title font-display font-extrabold text-brand-text tracking-tight">
               Vicente Celis Arias
             </h1>
-            <div className="font-mono text-xl md:text-2xl text-brand-cyan font-semibold">
+            <div className="hero-subtitle font-mono text-brand-cyan font-semibold">
               &gt; Matemático e Informático
             </div>
             <p
-              className="text-lg md:text-xl max-w-2xl text-brand-muted/90 leading-relaxed mt-4"
+              className="hero-text max-w-2xl text-brand-muted/90"
             >
               Egresado de la Universidad Nacional San Luis Gonzaga de Ica. Trabajo con datos, bases de datos y soporte informático, automatizo procesos y desarrollo páginas web. Tengo experiencia en el Área de Informática de un hospital público y en el sector público como fiscalizador del JNE.
             </p>
 
             <div
-              className="flex flex-wrap items-center gap-2 sm:gap-3 mt-6"
+              className="flex flex-wrap items-center gap-2 sm:gap-3 hero-actions"
             >
               <a
                 href="#contacto"
@@ -225,54 +224,35 @@ export default function PortfolioView({ onNavigate }: PortfolioViewProps) {
                 github
               </a>
             </div>
+
+            <ul className="hero-tags flex flex-wrap gap-2" aria-label="Herramientas principales">
+              {HERO_TAGS.map((tag) => (
+                <li
+                  key={tag.name}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-brand-panel/80 px-3 py-1.5 font-display text-xs font-semibold text-brand-text [&_svg]:w-4 [&_svg]:h-4"
+                >
+                  {tag.icon}
+                  {tag.name}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="col-span-1 md:col-span-5 relative flex justify-center items-center h-[400px]">
-            {/* Subtle neon glow circle behind the character avatar */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-orange/15 to-brand-cyan/5 rounded-full blur-[80px] z-0" />
-
-            {/* Orbital Ring System: rotación en CSS (compositor), sin JS por frame */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[230px] h-[230px] sm:w-[280px] sm:h-[280px] md:w-[380px] md:h-[380px] z-0 pointer-events-none select-none text-white">
-              <div className="absolute inset-0 rounded-full border border-white/10 border-dashed opacity-60 shadow-[0_0_30px_rgba(255,255,255,0.02)_inset]" />
-
-              <div className="absolute inset-0 animate-orbit">
-                {FLOATING_TAGS.map((tag, i) => {
-                  const angle = (i / FLOATING_TAGS.length) * 360;
-                  return (
-                    <div
-                      key={tag.name}
-                      className="absolute inset-0 flex items-center"
-                      style={{ transform: `rotate(${angle}deg)` }}
-                    >
-                      <div className="absolute right-0 translate-x-1/2 flex items-center justify-center">
-                        <div className="animate-orbit-reverse">
-                          <div
-                            className="border border-brand-orange/40 px-3 md:px-4 py-1.5 md:py-2 rounded-full flex items-center gap-2 md:gap-2.5 text-white font-display text-[10px] md:text-sm font-semibold shadow-[0_0_15px_rgba(255,90,18,0.2)] whitespace-nowrap bg-brand-panel/85"
-                            style={{ transform: `rotate(-${angle}deg)` }}
-                          >
-                            {tag.icon}
-                            <span>{tag.name}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Avatar (elemento LCP: prioridad alta y visible desde el primer frame) */}
-            <img
-              alt="Avatar de Vicente Celis Arias"
-              src="/avatar.webp"
-              width={285}
-              height={512}
-              fetchPriority="high"
-              decoding="async"
-              className="object-contain w-auto h-[90%] md:h-full z-10 relative drop-shadow-[0_0_35px_rgba(255,90,18,0.35)] hover:scale-103 transition-transform duration-500"
-            />
+          <div className="col-span-1 md:col-span-5 relative hero-figure">
+            <div aria-hidden="true" className="absolute inset-x-0 top-1/4 h-1/2 bg-gradient-to-tr from-brand-orange/15 to-brand-cyan/5 rounded-full blur-[80px]" />
+            <IdBadge />
           </div>
-        </header>
+
+          <a
+            href="#sobremi"
+            className="hero-cue absolute bottom-5 left-1/2 -translate-x-1/2 hidden md:inline-flex items-center gap-2 font-mono text-xs text-brand-muted/70 hover:text-brand-orange transition-colors"
+          >
+            sobre mí
+            <ChevronDown className="w-4 h-4" aria-hidden="true" />
+          </a>
+      </header>
+
+      <div className="max-w-5xl mx-auto px-6 md:px-10 pt-24 pb-32">
 
         {/* 2. SOBRE MÍ */}
         <section id="sobremi" className="mb-24 scroll-mt-28 relative">
