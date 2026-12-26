@@ -273,8 +273,8 @@
     var cta = header.querySelector('a[href="#contacto"]');
     var figure = header.querySelector(".hero-figure");
     els = { h1: h1, label: h1.previousElementSibling, subtitle: h1.nextElementSibling, para: header.querySelector("p"),
-            buttons: cta && cta.parentElement, column: figure };
-    hidden = [els.label, els.h1, els.subtitle, els.para, els.buttons, els.column, header.querySelector(".hero-cue")].filter(Boolean);
+            buttons: cta && cta.parentElement, column: figure, tags: header.querySelector(".hero-tags") };
+    hidden = [els.label, els.h1, els.subtitle, els.para, els.buttons, els.tags, els.column, header.querySelector(".hero-cue")].filter(Boolean);
     hidden.forEach(function (e) { e.classList.add("cv-hide"); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { hidden.forEach(function (e) { e.classList.add("cv-reveal"); }); }); });
     return true;
@@ -291,7 +291,7 @@
     select("vicente", h1, 320, "Título", 10, null, "wipe");
     select("codigo", subtitle, 1000, "Subtítulo", 8, null, "wipe");
     select("claude", para, 1550, "Texto", 10, null, "down");
-    select("codex", buttons, 2150, "Botones", 8, null, "wipe");
+    select("codex", buttons, 2150, "Botones", 8, [buttons, els.tags].filter(Boolean), "wipe");
     at(3450, finish);
     return true;
   }

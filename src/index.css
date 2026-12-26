@@ -69,6 +69,7 @@ html {
 .hero-subtitle { font-size: 1.25rem; line-height: 1.4; }
 .hero-text { font-size: 1.125rem; line-height: 1.625; margin-top: 0.75rem; }
 .hero-actions { margin-top: 1rem; }
+.hero-tags { margin-top: 0.5rem; }
 .hero-figure { height: 540px; --card-h: 440px; --strap: 84px; }
 @media (min-width: 768px) {
   .hero {

@@ -1,17 +1,27 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 // El teclado 3D (y sus íconos) se carga aparte para no frenar el inicio;
 // se precarga apenas el navegador queda libre, así ya está listo al llegar a la sección.
 const loadKeyboard = () => import("./SkillsKeyboard");
 const SkillsKeyboard = lazy(loadKeyboard);
-import { Linkedin, Award, Terminal, ChevronRight, ChevronDown, Mail, ArrowUpRight } from "lucide-react";
+import { Linkedin, Award, Terminal, ChevronRight, ChevronDown, Mail, Database, FileSpreadsheet, Wrench, ArrowUpRight } from "lucide-react";
 import type { Navigate } from "../App";
 import TerminalWindow from "./Terminal";
 import DeviceMockup from "./DeviceMockup";
 import IdBadge from "./IdBadge";
-import { WhatsAppIcon, InstagramIcon } from "./icons";
+import { PythonIcon, ClaudeIcon, PowerBIIcon, WhatsAppIcon, InstagramIcon } from "./icons";
 
 const WHATSAPP_URL = "https://wa.me/51971114393";
+
+// Herramientas principales, debajo de los botones del inicio
+const HERO_TAGS: { name: string; icon: ReactNode }[] = [
+  { name: "Python", icon: <PythonIcon /> },
+  { name: "SQL", icon: <Database size={16} className="text-brand-cyan" /> },
+  { name: "Excel", icon: <FileSpreadsheet size={16} className="text-[#21a366]" /> },
+  { name: "Power BI", icon: <PowerBIIcon /> },
+  { name: "Soporte TI", icon: <Wrench size={16} className="text-brand-cyan" /> },
+  { name: "Claude", icon: <ClaudeIcon /> },
+];
 
 // Una sola lista alimenta el "Stack Técnico" y el carrusel
 const SKILLS = [
@@ -214,6 +224,18 @@ export default function PortfolioView({ onNavigate }: PortfolioViewProps) {
                 github
               </a>
             </div>
+
+            <ul className="hero-tags flex flex-wrap gap-2" aria-label="Herramientas principales">
+              {HERO_TAGS.map((tag) => (
+                <li
+                  key={tag.name}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-brand-panel/80 px-3 py-1.5 font-display text-xs font-semibold text-brand-text [&_svg]:w-4 [&_svg]:h-4"
+                >
+                  {tag.icon}
+                  {tag.name}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="col-span-1 md:col-span-5 relative hero-figure">
