@@ -58,6 +58,7 @@ const COMMANDS: Record<string, { help: string; run: () => ReactNode }> = {
     help: "dónde he trabajado",
     run: () => (
       <div className="space-y-0.5">
+        <p><span className="text-brand-muted/60">2026-11</span>  Voluntario en el DevFest Ica 2026 · GDG Ica</p>
         <p><span className="text-brand-muted/60">2026-10</span>  Fiscalizador de Local de Votación – Responsable · JEE Cañete (JNE)</p>
         <p><span className="text-brand-muted/60">2026-04</span>  Fiscalizador de Local de Votación · JEE Ica (JNE), dos procesos</p>
         <p><span className="text-brand-muted/60">2026-03</span>  Ciclo introductorio para estudiantes de primer año · UNICA</p>
@@ -69,6 +70,7 @@ const COMMANDS: Record<string, { help: string; run: () => ReactNode }> = {
     help: "lo que he construido",
     run: () => (
       <div className="space-y-0.5">
+        <p>• Interlude, app de lectura para web y Android: {link("https://interlude.chentesolutions.com", "interlude.chentesolutions.com")}</p>
         <p>• Predicción de deserción universitaria con Random Forest (tesis)</p>
         <p>• Registro de ventas y cuadre de caja con Google Forms y Apps Script</p>
         <p>• Webs para negocios con Chente Solutions</p>
