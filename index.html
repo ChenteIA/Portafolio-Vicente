@@ -272,7 +272,7 @@
     var avatar = header.querySelector("img");
     els = { h1: h1, label: h1.previousElementSibling, subtitle: h1.nextElementSibling, para: header.querySelector("p"),
             buttons: cta && cta.parentElement, avatar: avatar, column: avatar && avatar.parentElement };
-    hidden = [els.label, els.h1, els.subtitle, els.para, els.buttons, els.column].filter(Boolean);
+    hidden = [els.label, els.h1, els.subtitle, els.para, els.buttons, els.column, header.querySelector(".hero-cue")].filter(Boolean);
     hidden.forEach(function (e) { e.classList.add("cv-hide"); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { hidden.forEach(function (e) { e.classList.add("cv-reveal"); }); }); });
     return true;
