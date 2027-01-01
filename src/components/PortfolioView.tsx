@@ -322,7 +322,7 @@ export default function PortfolioView({ onNavigate }: PortfolioViewProps) {
         {/* 2. HABILIDADES: teclado 3D */}
         <section id="habilidades" className="mb-24 scroll-mt-28 relative">
           <SectionHeader n="02" title="Habilidades" />
-          <Suspense fallback={<div className="min-h-[560px] sm:min-h-[520px]" aria-hidden="true" />}>
+          <Suspense fallback={<div className="min-h-[568px] md:min-h-[793px] lg:min-h-[541px]" aria-hidden="true" />}>
             <SkillsKeyboard />
           </Suspense>
         </section>

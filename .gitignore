@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Render del teclado
+tools/teclado/icons/
+tools/teclado/out/
+tools/teclado/test.png
