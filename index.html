@@ -48,7 +48,7 @@
     <script>
 /* Intro "diseño en vivo" estilo Canva. Corre apenas llega el HTML (sin esperar al JS de la app):
    1) lienzo, barra "3 personas diseñando…" y cursores al instante;
-   2) cuando React pinta el inicio, cada cursor dibuja un recuadro y el contenido aparece dentro (~1,3 s; con la bienvenida, todo listo en unos 2 s).
+   2) cuando React pinta el inicio, cada cursor dibuja un recuadro y el contenido aparece dentro (~3,3 s).
    Se ve en cada visita, se salta con clic/toque o Esc, y se omite con movimiento reducido. */
 (function () {
   try {
@@ -77,23 +77,23 @@
     ".cv-box i{position:absolute;width:8px;height:8px;background:#fff;border:2px solid;border-radius:2px}" +
     ".cv-box b{position:absolute;left:-2px;top:-21px;padding:1px 7px;border-radius:4px 4px 4px 0;font-size:10px;font-weight:700;color:#0f121c;white-space:nowrap}" +
     ".cv-hide{opacity:0!important}" +
-    ".cv-sel{position:absolute;border:1px solid #6cb8ff;background:rgba(120,190,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:width .2s " + EASE + ",height .2s " + EASE + ",opacity .25s ease}" +
+    ".cv-sel{position:absolute;border:1px solid #6cb8ff;background:rgba(120,190,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:width .38s " + EASE + ",height .38s " + EASE + ",opacity .4s ease}" +
     ".cv-sel b{position:absolute;left:-1px;top:-19px;padding:1px 7px;border-radius:4px 4px 4px 0;font-size:10px;font-weight:700;color:#0f121c;white-space:nowrap}" +
     "@keyframes cvwipe{from{clip-path:inset(-4px 100% -4px -4px)}to{clip-path:inset(-4px -4px -4px -4px)}}" +
     "@keyframes cvdown{from{clip-path:inset(-4px -4px 100% -4px)}to{clip-path:inset(-4px -4px -4px -4px)}}" +
     "@keyframes cvrise{from{clip-path:inset(100% -40px -40px -40px);transform:translateY(14px)}to{clip-path:inset(-40px -40px -40px -40px);transform:none}}" +
-    ".cv-b-wipe{animation:cvwipe .4s cubic-bezier(.65,0,.35,1) both}.cv-b-down{animation:cvdown .45s cubic-bezier(.65,0,.35,1) both}.cv-b-rise{animation:cvrise .7s " + EASE + " both}" +
+    ".cv-b-wipe{animation:cvwipe .6s cubic-bezier(.65,0,.35,1) both}.cv-b-down{animation:cvdown .7s cubic-bezier(.65,0,.35,1) both}.cv-b-rise{animation:cvrise .7s " + EASE + " both}" +
     ".cv-cur .st{display:block;margin-top:2px;font-size:9px;font-weight:600;opacity:.75}" +
-    ".cv-wel{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#0d1a45;transition:background .35s ease,opacity .35s ease;font-family:'JetBrains Mono',ui-monospace,monospace}" +
-    ".cv-wel svg{width:128px;height:128px;transform:scale(.6);opacity:0;transition:transform .35s " + EASE + ",opacity .2s ease;filter:drop-shadow(0 18px 40px rgba(255,90,18,.25))}" +
+    ".cv-wel{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#0d1a45;transition:background .5s ease,opacity .5s ease;font-family:'JetBrains Mono',ui-monospace,monospace}" +
+    ".cv-wel svg{width:128px;height:128px;transform:scale(.6);opacity:0;transition:transform .55s " + EASE + ",opacity .35s ease;filter:drop-shadow(0 18px 40px rgba(255,90,18,.25))}" +
     ".cv-wel.in svg{transform:scale(1);opacity:1}" +
-    ".cv-wel .bar{transform:translateY(-18px);transition:transform .25s " + EASE + "}.cv-wel.in .bar{transform:none}" +
+    ".cv-wel .bar{transform:translateY(-18px);transition:transform .35s " + EASE + " .15s}.cv-wel.in .bar{transform:none}" +
     ".cv-wel .d{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .25s " + EASE + "}.cv-wel.in .d{transform:scale(1)}" +
-    ".cv-wel .s{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .25s ease}.cv-wel.go .s{stroke-dashoffset:0}" +
+    ".cv-wel .s{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease}.cv-wel.go .s{stroke-dashoffset:0}" +
     ".cv-wel .u{animation:cvblink .7s step-end infinite}@keyframes cvblink{50%{opacity:0}}" +
     ".cv-wel .t{color:#dee2f0;font-size:15px;min-height:1.3em;letter-spacing:.02em}.cv-wel .t b{color:#ff5a12;font-weight:500}" +
-    ".cv-wel .n{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,7vw,54px);color:#dee2f0;letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .25s " + EASE + "}.cv-wel .n.on{opacity:1;transform:none}.cv-wel .n i{font-style:normal;color:#ff5a12}" +
-    ".cv-wel.out{background:transparent;pointer-events:none}.cv-wel.out .t,.cv-wel.out .n{opacity:0;transition:opacity .15s ease}" +
+    ".cv-wel .n{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,7vw,54px);color:#dee2f0;letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s " + EASE + "}.cv-wel .n.on{opacity:1;transform:none}.cv-wel .n i{font-style:normal;color:#ff5a12}" +
+    ".cv-wel.out{background:transparent;pointer-events:none}.cv-wel.out .t,.cv-wel.out .n{opacity:0;transition:opacity .3s ease}" +
     ".cv-reveal{transition:opacity .4s ease!important}";
   document.head.appendChild(css);
 
@@ -119,11 +119,11 @@
   wel.innerHTML =
     '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#121622"/>' +
     '<path class="bar" d="M0 14A14 14 0 0 1 14 0H50A14 14 0 0 1 64 14V18H0Z" fill="#252a34"/>' +
-    '<circle class="d" style="transition-delay:.08s" cx="10" cy="9.5" r="2.6" fill="#ff5f57"/><circle class="d" style="transition-delay:.12s" cx="18" cy="9.5" r="2.6" fill="#febc2e"/><circle class="d" style="transition-delay:.16s" cx="26" cy="9.5" r="2.6" fill="#28c840"/>' +
+    '<circle class="d" style="transition-delay:.3s" cx="10" cy="9.5" r="2.6" fill="#ff5f57"/><circle class="d" style="transition-delay:.38s" cx="18" cy="9.5" r="2.6" fill="#febc2e"/><circle class="d" style="transition-delay:.46s" cx="26" cy="9.5" r="2.6" fill="#28c840"/>' +
     '<g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">' +
     '<path class="s" pathLength="1" d="M10 29L17 36L10 43" stroke="#ff5a12"/>' +
-    '<path class="s" pathLength="1" style="transition-delay:.06s" d="M21 31L26 42L31 31" stroke="#dee2f0"/>' +
-    '<path class="s" pathLength="1" style="transition-delay:.12s" d="M45.1 32A5.8 5.8 0 1 0 45.1 41" stroke="#dee2f0"/>' +
+    '<path class="s" pathLength="1" style="transition-delay:.12s" d="M21 31L26 42L31 31" stroke="#dee2f0"/>' +
+    '<path class="s" pathLength="1" style="transition-delay:.24s" d="M45.1 32A5.8 5.8 0 1 0 45.1 41" stroke="#dee2f0"/>' +
     '<path class="u" d="M48 45H55" stroke="#ff5a12"/></g></svg>' +
     '<div class="t"></div><div class="n">Vicente <i>Celis</i></div>';
   document.body.appendChild(wel);
@@ -132,24 +132,24 @@
   var welTimers = [];
   function wat(ms, fn) { welTimers.push(setTimeout(fn, ms)); }
   requestAnimationFrame(function () { requestAnimationFrame(function () { wel.classList.add("in"); }); });
-  wat(120, function () { wel.classList.add("go"); });
+  wat(500, function () { wel.classList.add("go"); });
   for (var ci = 0; ci <= phrase.length; ci++) (function (n) {
-    wat(200 + n * 15, function () { welText.innerHTML = '<b>&gt;</b> ' + phrase.slice(0, n) + '<b>_</b>'; });
+    wat(850 + n * 32, function () { welText.innerHTML = '<b>&gt;</b> ' + phrase.slice(0, n) + '<b>_</b>'; });
   })(ci);
-  wat(420, function () { welName.classList.add("on"); });
+  wat(850 + phrase.length * 32 + 120, function () { welName.classList.add("on"); });
   // El logo vuela a su lugar en la barra de navegación y empieza el armado de la página
-  wat(1050, function () {
+  wat(2500, function () {
     var target = document.querySelector("#nav_logo svg");
     var svg = wel.querySelector("svg");
     wel.classList.add("out");
     if (target) {
       var a = svg.getBoundingClientRect(), b = target.getBoundingClientRect();
-      svg.style.transition = "transform .45s " + EASE;
+      svg.style.transition = "transform .6s " + EASE;
       svg.style.transform = "translate(" + (b.left + b.width / 2 - (a.left + a.width / 2)) + "px," + (b.top + b.height / 2 - (a.top + a.height / 2)) + "px) scale(" + (b.width / a.width) + ")";
     } else {
       svg.style.opacity = "0";
     }
-    endWelcome(480);
+    endWelcome(650);
   });
   function endWelcome(delay) {
     if (logoDone) return;
@@ -235,28 +235,28 @@
       if (!(r.width > 0 && r.top < H - 20 && r.bottom > 0)) { reveal.forEach(function (e) { build(e, mode); }); return; }
       var x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad);
       var w = Math.min(W - x - 4, r.width + pad * 2), h = r.height + pad * 2;
-      move(k, x - 2, y - 2, 180);
+      move(k, x - 2, y - 2, 380);
       var box = document.createElement("div");
       box.className = "cv-sel";
       box.style.cssText = "left:" + x + "px;top:" + y + "px;width:0;height:0;opacity:0";
       box.innerHTML = '<b style="background:' + u.color + '">' + u.name + " · " + label + "</b>";
       layer.insertBefore(box, bar);
       var tag = cursors[k].querySelector(".st");
-      at(180, function () {
+      at(400, function () {
         box.style.opacity = "1";
         box.style.width = w + "px";
         box.style.height = h + "px";
-        move(k, x + w - 6, y + h - 6, 200);
+        move(k, x + w - 6, y + h - 6, 380);
       });
-      at(320, function () {
+      at(800, function () {
         if (tag) tag.textContent = mode === "down" ? "escribiendo…" : "construyendo…";
         reveal.forEach(function (e) { build(e, mode); });
         // el cursor acompaña la construcción
-        if (mode === "down") move(k, x + w * 0.6, y + h + 4, 420);
-        else if (mode === "wipe") move(k, x + w + 6, y + h * 0.5, 380);
+        if (mode === "down") move(k, x + w * 0.6, y + h + 4, 650);
+        else if (mode === "wipe") move(k, x + w + 6, y + h * 0.5, 600);
         else move(k, x + w * 0.5, y - 10, 650);
       });
-      at(850, function () {
+      at(1500, function () {
         box.style.opacity = "0";
         if (tag) tag.textContent = "agente de IA";
       });
@@ -285,13 +285,13 @@
     started = true;
     clearInterval(wander);
     var h1 = els.h1, column = els.column, subtitle = els.subtitle, para = els.para, buttons = els.buttons;
-    at(0, function () { build(column, "drop"); }); // el carnet cae solo, sin cursor
-    select("datos", h1.previousElementSibling, 60, "Estado", 6, null, "wipe");
-    select("vicente", h1, 0, "Título", 10, null, "wipe");
-    select("codigo", subtitle, 200, "Subtítulo", 8, null, "wipe");
-    select("claude", para, 330, "Texto", 10, null, "down");
-    select("codex", buttons, 460, "Botones", 8, [buttons, els.tags].filter(Boolean), "wipe");
-    at(1500, finish);
+    at(500, function () { build(column, "drop"); }); // el carnet cae solo, sin cursor
+    select("datos", h1.previousElementSibling, 150, "Estado", 6, null, "wipe");
+    select("vicente", h1, 320, "Título", 10, null, "wipe");
+    select("codigo", subtitle, 1000, "Subtítulo", 8, null, "wipe");
+    select("claude", para, 1550, "Texto", 10, null, "down");
+    select("codex", buttons, 2150, "Botones", 8, [buttons, els.tags].filter(Boolean), "wipe");
+    at(3450, finish);
     return true;
   }
   var mo = new MutationObserver(function () { prep(); if (begin()) mo.disconnect(); });
