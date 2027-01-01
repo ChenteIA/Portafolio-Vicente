@@ -130,8 +130,9 @@ html {
   position: absolute;
   inset: 6% 4% -4%;
   border-radius: 12%;
-  background: rgba(2, 6, 24, 0.75);
-  filter: blur(30px);
+  background: rgba(2, 6, 24, 0.6);
+  box-shadow: 0 0 46px 14px rgba(2, 6, 24, 0.7);
+  will-change: transform;
   transform: translate(calc(var(--ry) * -1.4px), 14px);
 }
 .badge-layer { position: absolute; inset: 0; border-radius: var(--r); background: #a9a59d; }
@@ -162,9 +163,15 @@ html {
   height: 100%;
   overflow: hidden;
   border-radius: calc(var(--r) * 0.72);
-  background:
-    radial-gradient(75% 45% at calc(50% + var(--ry) * 0.8%) 40%, rgba(255, 122, 61, 0.95), rgba(255, 90, 18, 0.35) 55%, transparent 100%),
-    linear-gradient(170deg, #2f4fae, #17296a 60%, #0d1a45);
+  background: linear-gradient(170deg, #2f4fae, #17296a 60%, #0d1a45);
+}
+/* El resplandor y el brillo se mueven solo con transform: no obligan a repintar en cada cuadro */
+.badge-glow {
+  position: absolute;
+  inset: 0 -30%;
+  background: radial-gradient(47% 45% at 50% 40%, rgba(255, 122, 61, 0.95), rgba(255, 90, 18, 0.35) 55%, transparent 100%);
+  transform: translateX(calc(var(--ry) * 0.5%));
+  will-change: transform;
 }
 .badge-window::after {
   content: "";
@@ -192,17 +199,21 @@ html {
   max-width: none;
   height: auto;
   transform: translate(calc(-50% + var(--ry) * 0.6px), calc(var(--rx) * -0.5px));
-  filter: drop-shadow(calc(var(--ry) * -0.7px) 8px 14px rgba(3, 8, 32, 0.6));
+  will-change: transform;
   pointer-events: none;
 }
 /* Brillo del plástico: se desliza al inclinarse */
 .badge-glare {
   position: absolute;
-  inset: 0;
+  inset: 0 -80%;
   pointer-events: none;
   background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.3) 46%, rgba(255, 255, 255, 0.07) 54%, transparent 60%, rgba(255, 255, 255, 0.14) 66%, transparent 70%);
-  background-size: 260% 100%;
-  background-position: calc(50% + var(--ry) * 2.2%) 0;
+  transform: translateX(calc(var(--ry) * -1.35%));
+  will-change: transform;
+}
+/* En celular y tablet: menos capas que componer */
+@media (pointer: coarse) {
+  .badge-layer:nth-child(even) { display: none; }
 }
 .badge-clip {
   position: absolute;

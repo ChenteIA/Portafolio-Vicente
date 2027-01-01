@@ -19,9 +19,13 @@ export default function IdBadge() {
   const cardRef = useRef<HTMLDivElement>(null);
   const strapRef = useRef<SVGPathElement>(null);
   const edgeRef = useRef<SVGPathElement>(null);
+  const textPathRef = useRef<SVGPathElement>(null);
+  const textRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current!, card = cardRef.current!;
+    // Pantalla táctil: la inclinación queda fija, solo se mueve el conjunto (mucho más fluido)
+    const touch = window.matchMedia("(pointer: coarse)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let ax = 0, len = 0, cardH = 0; // ancla (arriba, al centro), largo de cinta y alto del carnet
@@ -37,26 +41,41 @@ export default function IdBadge() {
       cardH = card.offsetHeight;
       const probe = card.previousElementSibling as HTMLElement; // mide el largo de cinta definido en CSS
       len = probe.offsetHeight;
+      if (touch) {
+        textPathRef.current!.setAttribute("d", `M${ax} -8 L${ax} ${len}`);
+        textRef.current!.style.transformOrigin = `${ax}px 0px`;
+      }
     };
     const rest = () => {
       rope = Array.from({ length: SEGMENTS + 1 }, (_, i) => pt(ax, (len * i) / SEGMENTS));
       tail = pt(ax, len + cardH);
     };
 
-    const draw = () => {
-      const end = rope[SEGMENTS];
-      const angle = Math.atan2(end.x - tail.x, tail.y - end.y);
+    let tiltKey = "";
+    // m: fracción entre el paso de física anterior y el actual, para que se vea fluido a 60, 90 o 120 Hz
+    const draw = (m = 1) => {
+      const mix = (p: Pt) => ({ x: p.px + (p.x - p.px) * m, y: p.py + (p.y - p.py) * m });
+      const pts = rope.map(mix), low = mix(tail), end = pts[SEGMENTS];
+      const angle = Math.atan2(end.x - low.x, low.y - end.y);
       card.style.transform = `translate3d(${end.x}px, ${end.y}px, 0) translateX(-50%) rotate(${angle}rad)`;
-      card.style.setProperty("--ry", ry.toFixed(2));
-      card.style.setProperty("--rx", rx.toFixed(2));
-      let d = `M${rope[0].x.toFixed(1)} ${(rope[0].y - 8).toFixed(1)}`;
+      const key = `${ry.toFixed(1)}|${rx.toFixed(1)}`;
+      if (key !== tiltKey) {
+        tiltKey = key;
+        card.style.setProperty("--ry", ry.toFixed(1));
+        card.style.setProperty("--rx", rx.toFixed(1));
+      }
+      let d = `M${pts[0].x.toFixed(1)} ${(pts[0].y - 8).toFixed(1)}`;
       for (let i = 1; i < SEGMENTS; i++) {
-        const a = rope[i], b = rope[i + 1];
+        const a = pts[i], b = pts[i + 1];
         d += ` Q${a.x.toFixed(1)} ${a.y.toFixed(1)} ${((a.x + b.x) / 2).toFixed(1)} ${((a.y + b.y) / 2).toFixed(1)}`;
       }
       d += ` L${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
       strapRef.current!.setAttribute("d", d);
       edgeRef.current!.setAttribute("d", d);
+      if (touch) {
+        // Recalcular texto sobre una curva en cada cuadro es lo más caro: aquí la cinta es corta y basta con girarlo
+        textRef.current!.style.transform = `rotate(${Math.atan2(ax - end.x, end.y)}rad)`;
+      } else textPathRef.current!.setAttribute("d", d);
     };
 
     const step = () => {
@@ -104,10 +123,10 @@ export default function IdBadge() {
       last = now;
       while (acc >= STEP) { step(); acc -= STEP; }
       const speed = Math.hypot(tail.x - tail.px, tail.y - tail.py);
-      const sway = Math.max(-26, Math.min(26, (tail.x - tail.px) * 6));
+      const sway = touch ? 0 : Math.max(-26, Math.min(26, (tail.x - tail.px) * 6));
       ry += (Math.max(-34, Math.min(34, aimRy + sway)) - ry) * 0.12;
       rx += (aimRx - rx) * 0.12;
-      draw();
+      draw(acc / STEP);
       // Al quedar quieto se detiene el bucle, para no gastar batería
       const still = !grab && !falling && speed < 0.03 && Math.abs(tail.x - ax) < 0.6 && Math.abs(ry - aimRy) < 0.1 && Math.abs(rx - aimRx) < 0.1;
       calm = still ? calm + 1 : 0;
@@ -119,6 +138,21 @@ export default function IdBadge() {
       if (raf) return;
       last = performance.now(); acc = 0;
       raf = requestAnimationFrame(frame);
+    };
+
+    // Ya colgado antes de que se llegue a él al bajar; al entrar en pantalla solo se mece un poco
+    const hang = () => {
+      if (dropped) return;
+      dropped = true;
+      measure();
+      rest();
+      draw();
+      stage.style.visibility = "visible";
+    };
+    const sway = () => {
+      if (reduced) return;
+      tail.px = tail.x - cardH * 0.0045;
+      wake();
     };
 
     const drop = () => {
@@ -139,21 +173,25 @@ export default function IdBadge() {
       stage.style.visibility = "visible";
     };
 
-    // Cae cuando la intro lo revela (o enseguida si no hay intro) y solo si ya está a la vista (en celular, al bajar)
-    let ready = !document.querySelector(".cv-layer"), seen = false;
-    const tryDrop = () => { if (ready && seen) drop(); };
-    const onReveal = () => { ready = true; tryDrop(); };
+    // Si se ve desde el inicio (computadora), cae cuando la intro lo revela. Si está más abajo (celular), lo espera colgado.
+    const r0 = stage.getBoundingClientRect();
+    const inView = Math.min(r0.bottom, window.innerHeight) - Math.max(r0.top, 0) >= r0.height * 0.3;
+    const onReveal = () => { if (inView) drop(); };
     window.addEventListener("carnet:caer", onReveal);
     const io = new IntersectionObserver(([e]) => {
-      if (e.intersectionRatio >= 0.3) { seen = true; tryDrop(); io.disconnect(); }
-    }, { threshold: [0, 0.3] });
-    io.observe(stage);
+      if (e.isIntersecting) { sway(); io.disconnect(); }
+    }, { rootMargin: "0px 0px -18% 0px" });
+    if (!inView) { hang(); io.observe(stage); }
+    else if (!document.querySelector(".cv-layer")) drop();
 
     const local = (e: PointerEvent) => {
       const r = stage.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
+    let pending: PointerEvent | null = null;
     const place = (e: PointerEvent) => {
+      // Con el dedo solo se agarra al arrastrar hacia un lado: bajar por la página no lo sacude
+      if (pending && Math.abs(e.clientX - pending.clientX) > 8) { const start = pending; pending = null; take(start); }
       if (!grab) return;
       const p = local(e);
       const dx = p.x + grab.dx - ax, dy = p.y;
@@ -162,6 +200,10 @@ export default function IdBadge() {
     };
     const down = (e: PointerEvent) => {
       if (!dropped || reduced || e.button !== 0) return;
+      if (e.pointerType === "mouse") take(e);
+      else pending = e;
+    };
+    const take = (e: PointerEvent) => {
       const p = local(e), end = rope[SEGMENTS];
       const t = Math.max(0.05, Math.min(1, ((p.x - end.x) * (tail.x - end.x) + (p.y - end.y) * (tail.y - end.y)) / (cardH * cardH)));
       grab = { t, dx: end.x + (tail.x - end.x) * t - p.x, x: 0, y: 0 };
@@ -169,7 +211,7 @@ export default function IdBadge() {
       card.setPointerCapture(e.pointerId);
       wake();
     };
-    const up = () => { grab = null; };
+    const up = () => { grab = null; pending = null; };
     card.addEventListener("pointerdown", down);
     card.addEventListener("pointermove", place);
     card.addEventListener("pointerup", up);
@@ -219,10 +261,13 @@ export default function IdBadge() {
     <div ref={stageRef} className="badge-stage" style={{ visibility: "hidden" }}>
       <svg className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" aria-hidden="true">
         <path ref={edgeRef} className="badge-strap-edge" />
-        <path ref={strapRef} id="badge-strap" className="badge-strap" />
+        <path ref={strapRef} className="badge-strap" />
+        <path ref={textPathRef} id="badge-strap" fill="none" />
+        <g ref={textRef}>
         <text className="badge-strap-text" dy="0.34em">
           <textPath href="#badge-strap">{">vc_   ".repeat(24)}</textPath>
         </text>
+        </g>
       </svg>
       <div className="badge-length" aria-hidden="true" />
       <div ref={cardRef} className="badge-card">
@@ -235,6 +280,7 @@ export default function IdBadge() {
           <div className="badge-front">
             <span className="badge-slot" aria-hidden="true" />
             <div className="badge-window">
+              <span className="badge-glow" aria-hidden="true" />
               <span className="badge-mark" aria-hidden="true">&gt;vc<i>_</i></span>
               <img
                 src="/foto-carnet.webp"
